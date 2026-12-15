@@ -1,4 +1,4 @@
-# DataShield 0.1 – lokaler Testprototyp
+# DataShield 0.2 – lokaler Testprototyp
 
 **Nur künstliche Testdaten.** Keine nachgewiesene Anonymität, keine produktive Freigabe. Mustererkennung kann Daten übersehen. Pseudonyme bleiben möglicherweise personenbezogen.
 
@@ -28,3 +28,6 @@ Optional --policy policy.json, --mode ki, --domain, --k, --encoding, --delimiter
 CSV/TSV, flaches JSON/JSONL, einzelnes XLSX-Blatt, Parquet; 20 MiB Eingabe und 500.000 Zellen. Regelbasierte Erkennung deutscher/englischer Spaltennamen und Muster, Drop/Mask/Token/Bucket/Prefix/Year/Replace/Redact/Keep, QI-Gruppenprüfung, Summenvergleich, manuelle Freigabe, JSON-Regelprofil. Streamlit statt React/FastAPI für den ersten Test; pandas statt Polars. Kein NLP/Presidio, keine vollständige Excel-Arbeitsmappenverarbeitung, keine verschachtelten JSON-Daten, keine DB-Konnektoren, keine Gateway-Integration, keine Aggregation/DP/Synthese, keine Mandantenfähigkeit. Keine echte Netzwerkisolation durch Compose; nur Loopback-Port, nicht öffentlich bereitstellen. Berichte enthalten Spaltennamen und aggregierte Kennzahlen, die selbst vertraulich sein können. Keine Rohdaten in Git. Tests und Docker-Build in CI vorgesehen; erst nach erfolgreicher Ausführung als geprüft betrachten.
 
 Architektur: Connector → Profiling → Regeln → Transformation → Validierung → Export. Die ausführliche Projektakte liegt in der Knowledge Base. Nächste Schritte: lokale NLP-Modelle, bessere Erkennung/Tests, sichere Ressourcenlimits, belastbare Freigabe- und Bedrohungsmodelle, FastAPI und DB-Adapter.
+
+## Feldeditor 0.2
+Checkboxen, Sammelaktionen, Ausgabenamen, numerische Positionen (statt Drag-and-drop), individuelle Intervall- und Präfixparameter, geschützte Vorschau und JSON-Vorlagen. Vorlagen enthalten auch Projekt-/Exportoptionen als Metadaten; die Oberfläche lädt aktuell die Feldregeln, die übrigen Optionen sind manuell zu setzen. CLI unterstützt weiterhin Version-1-Regeln. Keine Freigabe ohne erneute Bestätigung nach Änderung der Konfiguration.
