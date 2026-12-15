@@ -5,3 +5,17 @@ __pycache__/
 *.key
 exports/
 inputs/
+
+# Lokale Geheimnisse und Daten
+.env.*
+*.pem
+*.p12
+*.pfx
+.streamlit/secrets.toml
+.DS_Store
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.jsonl
+!examples/kunden.csv
