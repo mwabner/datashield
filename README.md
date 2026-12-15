@@ -8,7 +8,7 @@ DataShield hilft, tabellarische Daten vor einer Weitergabe zu prüfen, Felder au
 
 ## Schnellstart auf macOS
 
-Voraussetzungen: Git, Python 3.12 und Internet für die Installation. Das Repository ist privat; Zugriff muss eingerichtet sein.
+Voraussetzungen: Git, Python 3.12 und Internet für die Installation. Das Repository ist öffentlich.
 
 ```bash
 git clone https://github.com/mwabner/datashield.git
@@ -40,6 +40,7 @@ Docker ist für diese Installation nicht erforderlich.
 - [Bedienungsanleitung und Beschreibung der Oberfläche](docs/BEDIENUNG.md)
 - [Architektur, Datenschutz und Grenzen](docs/TECHNIK.md)
 - [Versionshistorie](CHANGELOG.md)
+- [Roadmap – geplante Weiterentwicklung](ROADMAP.md)
 - [Künstliche Beispieldaten](examples/kunden.csv)
 
 ## Erster Test
