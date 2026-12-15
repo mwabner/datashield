@@ -1,0 +1,6 @@
+streamlit==1.41.1
+pandas==2.2.3
+pyarrow==18.1.0
+openpyxl==3.1.5
+Faker==33.1.0
+pytest==8.3.4
