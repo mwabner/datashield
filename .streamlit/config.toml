@@ -4,3 +4,11 @@ gatherUsageStats = false
 maxUploadSize = 20
 headless = true
 address = "127.0.0.1"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false
+[theme]
+primaryColor = "#2563eb"
+base = "light"
+font = "sans serif"

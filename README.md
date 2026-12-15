@@ -1,4 +1,4 @@
-# DataShield 0.2 – lokaler Testprototyp
+# DataShield 0.3 – lokaler Testprototyp
 
 **Nur künstliche Testdaten.** Keine nachgewiesene Anonymität, keine produktive Freigabe. Mustererkennung kann Daten übersehen. Pseudonyme bleiben möglicherweise personenbezogen.
 
@@ -31,3 +31,6 @@ Architektur: Connector → Profiling → Regeln → Transformation → Validieru
 
 ## Feldeditor 0.2
 Checkboxen, Sammelaktionen, Ausgabenamen, numerische Positionen (statt Drag-and-drop), individuelle Intervall- und Präfixparameter, geschützte Vorschau und JSON-Vorlagen. Vorlagen enthalten auch Projekt-/Exportoptionen als Metadaten; die Oberfläche lädt aktuell die Feldregeln, die übrigen Optionen sind manuell zu setzen. CLI unterstützt weiterhin Version-1-Regeln. Keine Freigabe ohne erneute Bestätigung nach Änderung der Konfiguration.
+
+## Oberfläche 0.3
+Deutsche Maßnahmen, Klassifikationen und Prüfbericht; Schriftgrößenwahl, reduzierte Streamlit-Werkzeugleiste, getrennte Vorschau und Freigabe. Original- und Ergebniswerte sind standardmäßig verdeckt und können bewusst angezeigt werden. Rot kennzeichnet entfernte Spalten, Grün transformierte Spalten (nicht einzelne Wertänderungen). Vorschau ist keine Sicherheitsgrenze. Streamlit-eigene Komponenten können weiterhin englische Texte zeigen. Interne Regelkennungen bleiben kompatibel. Browser-Abnahme ausstehend.
