@@ -1,0 +1,11 @@
+customer_id;name;email;age;revenue
+1;Test Person 1;demo1@example.invalid;51;101
+2;Test Person 2;demo2@example.invalid;52;102
+3;Test Person 3;demo3@example.invalid;53;103
+4;Test Person 4;demo4@example.invalid;54;104
+5;Test Person 5;demo5@example.invalid;50;105
+6;Test Person 6;demo6@example.invalid;51;106
+7;Test Person 7;demo7@example.invalid;52;107
+8;Test Person 8;demo8@example.invalid;53;108
+9;Test Person 9;demo9@example.invalid;54;109
+10;Test Person 10;demo10@example.invalid;50;110
