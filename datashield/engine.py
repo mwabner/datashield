@@ -46,7 +46,7 @@ def token(v,key,domain):
     msg=domain.encode()+b"\x00"+str(v).encode()
     return "DS_"+hmac.new(key,msg,hashlib.sha256).hexdigest()
 
-def transform(df,rules,key,domain="default",width=10):
+def transform(df,rules,key,domain="default",width=10,params=None):
     if set(rules)!=set(df.columns) or width<1 or not domain:
         raise ValueError("Ungültige Regeln")
     out=pd.DataFrame(index=df.index)
@@ -54,15 +54,18 @@ def transform(df,rules,key,domain="default",width=10):
     for c,action in rules.items():
         if action not in ACTIONS: raise ValueError("Unbekannte Aktion")
         if action=="drop": continue
+        p=(params or {}).get(c,{})
+        w=int(p.get("width",width)); prefix=int(p.get("prefix",3))
+        if w<1 or not 1<=prefix<=4: raise ValueError("Ungültige Parameter")
         def convert(v):
             if pd.isna(v): return None
             if action=="keep": return v
             if action=="mask": return "[MASKIERT]"
             if action=="token": return token(v,key,domain+":"+c)
             if action=="bucket":
-                n=math.floor(float(v)/width)*width
-                return f"{n}–{n+width-1}"
-            if action=="prefix": return str(v)[:3]+"xx" if len(str(v))>=5 else "[MASKIERT]"
+                n=math.floor(float(v)/w)*w
+                return f"{n}–{n+w-1}"
+            if action=="prefix": return str(v)[:prefix]+"x"*(len(str(v))-prefix) if len(str(v))>prefix else "[MASKIERT]"
             if action=="year": return str(pd.to_datetime(v,errors="raise").year)
             if action=="replace": return fake.name()
             if action=="redact":
