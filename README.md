@@ -64,4 +64,7 @@ python -m pytest -q
 
 [Automatisierte Tests und Docker-Build](https://github.com/mwabner/datashield/actions). Automatisierte Tests ersetzen keine Browser-Abnahme oder Datenschutzprüfung.
 
-Keine Rohdaten, Schlüssel oder vertraulichen Berichte ins Repository aufnehmen. Eine öffentliche Lizenz ist nicht festgelegt.
+Keine Rohdaten, Schlüssel oder vertraulichen Berichte ins Repository aufnehmen. 
+## Lizenz
+
+[MIT-Lizenz](LICENSE) · Copyright (c) 2026 Michael Wabner. Drittanbieterbibliotheken unterliegen ihren jeweiligen Lizenzen. Die Lizenz ist keine Datenschutz- oder Sicherheitsfreigabe.
