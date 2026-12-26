@@ -77,29 +77,33 @@ def transform(df,rules,key,domain="default",width=10,params=None):
     return out
 
 def validate(original,out,rules,classification,qi,k=5,reviewed=False,mode="analytics"):
-    blocks=[]; warnings=[]
+    blocks=[]; warnings=[]; field_blocks={}
+    def block(reason,*fields):
+        blocks.append(reason)
+        for f in fields:
+            if reason not in field_blocks.setdefault(f,[]): field_blocks[f].append(reason)
     for c in out:
         action=rules[c]; cls=classification[c]["class"]
         if hits(c) or any(hits(v) for v in out[c].dropna() if not (action=="token" and str(v).startswith("DS_"))):
-            blocks.append("Verbleibendes Erkennungsmuster")
+            block("Verbleibendes Erkennungsmuster",c)
         if cls=="sensitive" and action in ("keep","redact","prefix","year","bucket"):
-            blocks.append("Sensible Spalte nicht ausreichend geschützt")
+            block("Sensible Spalte nicht ausreichend geschützt",c)
         if mode=="ki" and action in ("token","replace","redact"):
-            blocks.append("KI-Profil erlaubt diese Transformation nicht")
+            block("KI-Profil erlaubt diese Transformation nicht",c)
         if cls=="unknown" and action=="keep":
-            blocks.append("Unklassifizierte Spalte beibehalten")
+            block("Unklassifizierte Spalte beibehalten",c)
         if cls=="identifier" and action=="keep":
-            blocks.append("Identifikator beibehalten")
+            block("Identifikator beibehalten",c)
         if cls=="quasi" and action=="keep":
-            blocks.append("Indirekter Identifikator unverändert")
+            block("Indirekter Identifikator unverändert",c)
     required=[c for c in out if classification[c]["class"]=="quasi" and rules[c]!="mask"]
-    if not set(required).issubset(qi): blocks.append("QI-Auswahl unvollständig")
-    if not set(qi).issubset(out.columns): blocks.append("QI nicht in Ausgabe")
+    if not set(required).issubset(qi): block("QI-Auswahl unvollständig",*[c for c in required if c not in qi])
+    if not set(qi).issubset(out.columns): block("QI nicht in Ausgabe",*[c for c in qi if c not in out.columns])
     min_group=None
     if qi and set(qi).issubset(out.columns):
         sizes=out.groupby(qi,dropna=False).size()
         min_group=int(sizes.min())
-        if min_group<k: blocks.append("Mindestgruppengröße unterschritten")
+        if min_group<k: block("Mindestgruppengröße unterschritten",*qi)
     else: warnings.append("Keine QI-Gruppenprüfung möglich")
     utility={}
     for c in out:
@@ -108,4 +112,4 @@ def validate(original,out,rules,classification,qi,k=5,reviewed=False,mode="analy
             if a.notna().any():
                 utility[c]={"sum_before":float(a.sum()),"sum_after":float(b.sum()),"nulls_before":int(a.isna().sum()),"nulls_after":int(b.isna().sum())}
     if not reviewed: blocks.append("Manuelle Zweck- und Restrisikoprüfung fehlt")
-    return {"status":"blocked" if blocks else "reviewed_export","blocks":sorted(set(blocks)),"warnings":warnings,"rows":len(out),"columns":len(out.columns),"min_group":min_group,"utility":utility,"notice":"Keine nachgewiesene Anonymität; Mustererkennung ist unvollständig. Pseudonyme können personenbezogen bleiben."}
+    return {"status":"blocked" if blocks else "reviewed_export","blocks":sorted(set(blocks)),"field_blocks":field_blocks,"warnings":warnings,"rows":len(out),"columns":len(out.columns),"min_group":min_group,"utility":utility,"notice":"Keine nachgewiesene Anonymität; Mustererkennung ist unvollständig. Pseudonyme können personenbezogen bleiben."}
