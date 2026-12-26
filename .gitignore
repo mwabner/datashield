@@ -19,3 +19,4 @@ inputs/
 *.parquet
 *.jsonl
 !examples/kunden.csv
+node_modules/

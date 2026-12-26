@@ -1,30 +1,20 @@
-# Bedienungsanleitung
+# Bedienungsanleitung (Version 0.4)
 
-## Seitenleiste
+## Aufbau
 
-Schriftgröße: Klein (16), Normal (18), Groß (20), Sehr groß (23 px). Einzelne Streamlit-Tabellen können abweichen. Profil Datenanalyse schlägt den Erhalt numerischer Kennzahlen und Pseudonymisierung von IDs vor. KI-Datenschutz entfernt standardmäßig mehr Felder und blockiert bestimmte Transformationen. Projektdomäne trennt Pseudonyme nach Kontext; Mindestgruppengröße k legt den Prüfwert fest. Numerische Intervallbreite ist der Standard für neue Feldregeln. Sitzung leeren verwirft den Sitzungszustand, ist aber keine garantierte sichere Speicherlöschung.
+Links stehen die sechs Schritte, unten die helle oder dunkle Darstellung und „Sitzung leeren“. Auf schmalen Bildschirmen wird daraus eine Leiste oben. Unter der Überschrift zeigt das Feldband je Feld: entfällt (schraffiert), wird verändert (türkis) oder bleibt (grau). Neuladen der Seite verwirft die Daten.
 
-## 1 · Dateneingang
+## 1 · Import
 
-Format wählen, Zeichensatz und CSV-Trennzeichen einstellen. TSV nutzt Tabulatoren automatisch. Excel-Blattindex 0 bezeichnet das erste Blatt. Datei auswählen oder fiktive Beispieldaten aktivieren (diese haben Vorrang vor dem Upload). Die Datensatzanzahl erscheint nach erfolgreichem Import.
+Datei wählen oder hineinziehen (bis 20 MiB, 500.000 Zellen). Format nach Dateiendung oder von Hand, dazu Zeichensatz, CSV-Trennzeichen und Excel-Blatt (0 = erstes). Alternativ „Beispieldaten laden“.
 
-## 2 · Spalten und Regeln
+## 2 · Analyse
 
-| Feld | Bedeutung |
-|---|---|
-| Ausgabe | Checkbox für die Übernahme |
-| Quellfeld | Ursprünglicher Spaltenname |
-| Klasse | Automatisch ermittelte Datenklasse |
-| Treffer | Anzahl der Werte mit mindestens einem erkannten Muster |
-| Maßnahme | Gewählte Transformation |
-| Ausgabename | Neuer Spaltenname, eindeutig |
-| Position | Reihenfolge im Export, kleinere Werte zuerst |
-| Intervall | Breite numerischer Gruppen |
-| Präfixlänge | Anzahl erhaltener Anfangszeichen (1–4) |
+Felder nach Klasse mit vorgeschlagener Maßnahme. Profil Datenanalyse erhält Kennzahlen und pseudonymisiert IDs; KI-Datenschutz entfernt mehr und sperrt Pseudonymisieren, Ersetzen und Bereinigen. Ein Profilwechsel setzt die Feldregeln neu. Hier stehen auch Mindestgruppengröße k, Projektdomäne, Intervallbreite für alle Felder und „Vorlage laden“. Die Erkennung ist unvollständig.
 
-Klassen: Sensibel, Identifikator, indirekter Identifikator, numerisch und unbekannt. Die Zuordnung ist heuristisch, nicht abschließend.
+## 3 · Feldregeln
 
-Mehrere Felder auswählen, gemeinsame Maßnahme festlegen und anwenden. Alle auswählen übernimmt auch zuvor entfernte Felder mit Beibehalten; dies kann zu einer Exportsperre führen. Vorschläge zurücksetzen stellt die Ausgangsregeln wieder her. Reihenfolge wird numerisch gesetzt, nicht per Drag-and-drop.
+Suche und Filter nach Klasse und Maßnahme. Mehrere Felder ankreuzen und gemeinsam ändern. Reihenfolge: am Griff ziehen oder Griff anwählen und Alt + Pfeiltaste. Rechts je Feld Ausgabename, Intervallbreite oder Präfixlänge und „In Gruppenprüfung einbeziehen“. „Vorschläge zurücksetzen“ stellt die Ausgangsregeln wieder her.
 
 ### Transformationsmethoden
 
@@ -44,20 +34,18 @@ Pseudonymisieren ist keine Anonymisierung. Ersetzen ist keine allgemeine synthet
 
 Indirekte Identifikatoren für die Gruppenprüfung auswählen. Erkannte indirekte Identifikatoren in der Ausgabe müssen berücksichtigt werden, außer vollständig maskierte Felder. Die Prüfung betrachtet gemeinsame Wertekombinationen.
 
-## 3 · Datenausgang
+## 4 · Vorschau
 
-Ausgabeformat, Trennzeichen, Dateiname und Verwendungszweck festlegen. Transformationsvorlage speichern erzeugt JSON ohne Rohdaten, aber mit möglicherweise vertraulichen Spaltennamen. Version-2-Vorlagen laden die Feldregeln; übrige Projekt-/Exportoptionen müssen manuell eingestellt werden. Version-1-Vorlagen werden ebenfalls gelesen.
+Die ersten zehn Zeilen, zunächst verdeckt. Nach „Werte bewusst einblenden“: alter Wert grau, neuer Wert türkis, entfernte Werte rot durchgestrichen. Pseudonyme sind gekürzt; der volle Wert erscheint beim Darüberfahren. Vorschauwerte können vertraulich sein.
 
-## 4 · Vorschau und Prüfung
+## 5 · Prüfung
 
-Die ersten zehn Zeilen werden zunächst verdeckt angezeigt. Originalwerte bzw. transformierte Werte können separat bewusst eingeblendet werden. Rot markiert entfernte Spalten, Grün transformierte Spalten, neutral unveränderte Spalten. Die Farben zeigen keine Prüfung einzelner Zelländerungen. Vorschauwerte können vertraulich bleiben.
+Sperrgründe mit Sprung zum betroffenen Feld, kleinste Gruppe gegen k, Summen und Fehlwerte vorher und nachher. Der Prüfbericht lässt sich auch bei gesperrtem Export herunterladen.
 
-Der Prüfbereich zeigt Datensätze, Ausgabefelder, entfernte Felder und kleinste Gruppe. Fehler sperren den Export. Warnungen (z. B. keine mögliche Gruppenprüfung) erfordern besondere Aufmerksamkeit. Für beibehaltene numerisch interpretierbare Felder werden Summen und Fehlwerte verglichen.
+## 6 · Export
 
-## 5 · Exportfreigabe
-
-Erst nach Prüfung von Zweck, Empfänger, Feldern und Restrisiken die Checkbox bestätigen. Ohne Zweck, Bestätigung oder bei technischen Sperrgründen ist kein Datenexport möglich. Der Prüfbericht kann auch bei gesperrtem Export heruntergeladen werden.
+Dateiname, Format, Verwendungszweck festlegen, dann bestätigen und herunterladen. Jede Änderung an Daten, Regeln, Ausgabe oder Zweck hebt die Bestätigung auf; Schritt 5 und 6 zeigen dann „veraltet, neu prüfen“. „Vorlage speichern“ sichert Regeln, Profil, Domäne, k, Gruppenfelder und Ausgabe ohne Werte, aber mit Spaltennamen. Vorlagen der Version 1 werden gelesen.
 
 ## Übung
 
-Fiktive Beispieldaten aktivieren, Datenanalyse wählen, k=5 und Intervall 10 einstellen. Erwartet: 10 Zeilen, drei Ausgabefelder, zwei entfernte Felder, kleinste Gruppe 10, Umsatzsumme 1055. Mit k=20 muss der Export gesperrt werden. Nach jeder Konfigurationsänderung erneut prüfen.
+Beispieldaten laden, k=5. Erwartet: 10 Zeilen, drei Ausgabefelder, zwei entfernte Felder, kleinste Gruppe 10, Umsatzsumme 1055. Mit k=20 ist der Export gesperrt.

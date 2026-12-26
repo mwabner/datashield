@@ -36,7 +36,8 @@ async def local_only(request: Request, call_next):
     if request.method in ("POST", "PUT") and request.url.path.startswith("/api/"):
         if "chunked" in request.headers.get("transfer-encoding", ""):
             return JSONResponse({"detail": "Länge der Anfrage fehlt."}, 411)
-        if int(request.headers.get("content-length") or 0) > MAX_BYTES + 64 * 1024:
+        length = request.headers.get("content-length") or "0"
+        if not length.isdigit() or int(length) > MAX_BYTES + 64 * 1024:
             return JSONResponse({"detail": "Datei größer als 20 MiB."}, 413)
     if request.method == "PUT" and request.url.path == "/api/config":
         # Vor der Eingabeprüfung: auch eine abgelehnte Konfiguration ist eine Änderung.
@@ -98,7 +99,10 @@ class Export(BaseModel):
 
 
 def session(x_datashield_session: str = Header("")):
-    found = SESSIONS.get(x_datashield_session)
+    with LOCK:
+        found = SESSIONS.pop(x_datashield_session, None)
+        if found is not None:
+            SESSIONS[x_datashield_session] = found  # zuletzt benutzt ans Ende, verdrängt wird die älteste
     if found is None:
         raise HTTPException(401, "Sitzung abgelaufen. Seite neu laden und Datei erneut wählen.")
     return found
@@ -126,8 +130,7 @@ def new_key():
     return key
 
 
-def described(df, mode):
-    info = profile(df, mode)
+def described(df, info):
     fields = [dict(source=c, include=p["action"] != "drop", action=p["action"], target=c,
                    position=i + 1, width=10, prefix=3) for i, (c, p) in enumerate(info.items())]
     return {"rows": len(df), "fields": fields, "info": info,
@@ -172,12 +175,19 @@ def load_data(s=Depends(session), file: UploadFile | None = File(None), format: 
             raw = file.file.read(MAX_BYTES + 1) if file else b""
         try:
             df = read(raw, format, encoding, delimiter, sheet)
-            result = described(df, mode)
+            info = profile(df, mode)
         except Exception:
             raise HTTPException(400, "Import fehlgeschlagen. Format, Größe und Struktur prüfen.")
-        s["df"] = df
+        s["df"], s["profiles"] = df, {mode: info}
         s["data"] = hashlib.sha256(raw + repr((format, encoding, delimiter, sheet)).encode()).hexdigest()
-    return result
+    return described(df, info)
+
+
+def profiled(s, mode):
+    """Die Analyse hängt nur von Daten und Profil ab, also einmal je Datei rechnen."""
+    if mode not in s["profiles"]:
+        s["profiles"][mode] = profile(s["df"], mode)
+    return s["profiles"][mode]
 
 
 @app.post("/api/profile")
@@ -185,7 +195,7 @@ def reprofile(body: Mode, s=Depends(session)):
     with LOCK:
         invalidate(s)
         require(s, "df")
-        return described(s["df"], body.mode)
+        return described(s["df"], profiled(s, body.mode))
 
 
 def checked(s, reviewed):
@@ -198,12 +208,13 @@ def checked(s, reviewed):
 def set_config(body: Config, request: Request, s=Depends(session)):
     with LOCK:
         require(s, "df")
+        invalidate(s)  # zweite Revision: gleichzeitige Anfragen dürfen keine teilen
         df = s["df"]
         try:
             rows = [f.model_dump() for f in body.fields]
             rules, params, mapping = compile_layout(rows, df.columns)
             out = transform(df, rules, s["key"], body.domain, params=params)
-            s["result"] = dict(out=out, rules=rules, mapping=mapping, info=profile(df, body.mode))
+            s["result"] = dict(out=out, rules=rules, mapping=mapping, info=profiled(s, body.mode))
             s["config"] = body
             report = checked(s, True)
         except Exception:
@@ -266,7 +277,10 @@ def export(body: Export, s=Depends(session)):
         if body.revision != s["revision"] or s["approval"] != fingerprint(s, body.purpose) or checked(s, True)["blocks"]:
             raise HTTPException(409, "Freigabe ist ungültig. Bitte neu prüfen und freigeben.")
         c = s["config"]
-        payload = write(output_layout(s["result"]["out"], s["result"]["mapping"]), c.output, c.delimiter)
+        try:
+            payload = write(output_layout(s["result"]["out"], s["result"]["mapping"]), c.output, c.delimiter)
+        except Exception:  # ein Traceback im Log könnte Werte enthalten
+            raise HTTPException(422, "Export fehlgeschlagen. Ausgabeformat und Werte prüfen.")
     name = "".join(x for x in c.filename if x.isascii() and (x.isalnum() or x in "_-"))[:80] or "datashield_export"
     return Response(payload, media_type="application/octet-stream",
                     headers={"Content-Disposition": f'attachment; filename="{name}.{c.output}"'})

@@ -116,3 +116,33 @@ def test_report_and_demo(client):
     client.put("/api/config", json=config(d))
     report = json.loads(client.get("/api/report").text)
     assert report["Status"] == "Gesperrt" and report["Kleinste Gruppe"] == 10
+
+def test_export_failure_keeps_values_out_of_the_error(client):
+    d = load(client, b"label\nGEHEIM\x01\nGEHEIM\x01\nGEHEIM\x01\n").json()
+    fields = [dict(d["fields"][0], include=True, action="keep")]
+    client.put("/api/config", json=config(d, fields=fields, output="xlsx"))
+    s = next(iter(api.SESSIONS.values()))
+    rev = s["revision"]
+    s["result"]["info"]["label"]["class"] = "numeric"  # nur um die Freigabe zu erreichen
+    assert client.post("/api/approve", json={"revision": rev, "purpose": "t", "confirmed": True}).status_code == 200
+    res = export(client, rev, "t")
+    assert res.status_code == 422 and "GEHEIM" not in res.text
+
+def test_session_in_use_is_not_evicted(client):
+    load(client)
+    for _ in range(3):
+        client.post("/api/session")
+    client.post("/api/profile", json={"mode": "ki"})
+    client.post("/api/session")
+    assert client.post("/api/profile", json={"mode": "ki"}).status_code == 200
+
+def test_every_accepted_config_gets_its_own_revision(client):
+    d = load(client).json()
+    s = next(iter(api.SESSIONS.values()))
+    body = api.Config(**config(d))
+    assert api.set_config(body, None, s)["revision"] != api.set_config(body, None, s)["revision"]
+
+def test_infinite_numbers_do_not_break_the_check(client):
+    d = load(client, b"wert\ninf\n2\n").json()
+    res = client.put("/api/config", json=config(d))
+    assert res.status_code == 200 and res.json()["report"]["utility"] == {}

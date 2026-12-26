@@ -109,7 +109,7 @@ def validate(original,out,rules,classification,qi,k=5,reviewed=False,mode="analy
     for c in out:
         if rules[c]=="keep":
             a=pd.to_numeric(original[c],errors="coerce"); b=pd.to_numeric(out[c],errors="coerce")
-            if a.notna().any():
+            if a.notna().any() and math.isfinite(a.sum()) and math.isfinite(b.sum()):
                 utility[c]={"sum_before":float(a.sum()),"sum_after":float(b.sum()),"nulls_before":int(a.isna().sum()),"nulls_after":int(b.isna().sum())}
     if not reviewed: blocks.append("Manuelle Zweck- und Restrisikoprüfung fehlt")
     return {"status":"blocked" if blocks else "reviewed_export","blocks":sorted(set(blocks)),"field_blocks":field_blocks,"warnings":warnings,"rows":len(out),"columns":len(out.columns),"min_group":min_group,"utility":utility,"notice":"Keine nachgewiesene Anonymität; Mustererkennung ist unvollständig. Pseudonyme können personenbezogen bleiben."}

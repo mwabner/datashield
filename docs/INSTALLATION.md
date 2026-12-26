@@ -12,10 +12,12 @@ cd datashield
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m datashield.api
 ```
 
-Adresse: http://127.0.0.1:8501. Terminal offen lassen. Ctrl+C beendet die Anwendung.
+Adresse: http://127.0.0.1:8000. Terminal offen lassen. Ctrl+C beendet die Anwendung. Node.js ist nicht nötig.
+
+Streamlit 0.3 bleibt verfügbar: `python -m streamlit run app.py`, Adresse http://127.0.0.1:8501.
 
 ## Linux
 
@@ -30,7 +32,7 @@ git clone https://github.com/mwabner/datashield.git
 cd datashield
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m datashield.api
 ```
 
 Eine Aktivierung der virtuellen Umgebung ist bei direktem Aufruf nicht notwendig.
@@ -44,7 +46,7 @@ docker compose up --build -d
 docker compose logs -f
 ```
 
-Adresse wie oben. Beenden mit `docker compose down`. Der Port ist nur an Loopback gebunden; dies ist keine vollständige Netzwerkisolation.
+Oberfläche 0.4: http://127.0.0.1:8000, Streamlit 0.3: http://127.0.0.1:8501. Nur eine davon: `docker compose up --build -d web`. Beenden mit `docker compose down`. Der Port ist nur an Loopback gebunden; dies ist keine vollständige Netzwerkisolation.
 
 ## Aktualisieren (native Installation)
 
@@ -54,7 +56,7 @@ Anwendung mit Ctrl+C beenden, in den bestehenden Projektordner wechseln und:
 git pull --ff-only
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m datashield.api
 ```
 
 Windows: statt source die direkten Python-Aufrufe aus dem Windows-Abschnitt verwenden. Docker: git pull --ff-only, dann docker compose up --build -d.
@@ -67,7 +69,9 @@ Windows: statt source die direkten Python-Aufrufe aus dem Windows-Abschnitt verw
 | Projektordner unbekannt | Auf Mac/Linux: find ~ -type d -iname datashield 2>/dev/null |
 | .venv fehlt | Virtuelle Umgebung mit Python 3.12 anlegen und Abhängigkeiten installieren. |
 | streamlit nicht gefunden | Python der virtuellen Umgebung verwenden und requirements.txt installieren. |
-| Port 8501 belegt | Alte Instanz beenden oder mit --server.port=8502 starten. |
+| Port 8000 belegt | Alte Instanz beenden oder `DATASHIELD_PORT=8001` setzen. |
+| Port 8501 belegt | Streamlit mit --server.port=8502 starten. |
+| Sitzung abgelaufen | Seite neu laden und Datei erneut importieren. Neuladen verwirft die Daten absichtlich. |
 | Docker daemon nicht erreichbar | Nur bei Docker-Betrieb: Docker starten. Native Installation benötigt Docker nicht. |
 | no configuration file provided | Docker wurde außerhalb des Projektordners aufgerufen. |
 | GitHub 404 / Zugriff verweigert | Berechtigung und GitHub-Anmeldung prüfen. |
