@@ -5,7 +5,7 @@ Stand: 15.12.2026. Geplante Meilensteine, keine verbindlichen Veröffentlichungs
 | Version | Schwerpunkt | Status |
 |---|---|---|
 | 0.3 | Streamlit-Alpha | Veröffentlicht laut Projektinhaber |
-| 0.4 | Modernes Frontend und API | Geplant |
+| 0.4 | Modernes Frontend und API | In Abnahme |
 | 0.5 | Erweiterte Erkennung und Transformation | Geplant |
 | 0.6 | Datenbankadapter | Geplant |
 | 0.7 | KI-Integration und Automatisierung | Geplant |
@@ -14,14 +14,14 @@ Stand: 15.12.2026. Geplante Meilensteine, keine verbindlichen Veröffentlichungs
 
 ## 0.4 – Modern UI
 
-Die bestehende Python-Engine und CLI bleiben erhalten. Streamlit 0.3 bleibt als Referenz verfügbar. Entwicklung auf einem separaten Branch `feature/modern-ui` (noch anzulegen).
+Die bestehende Python-Engine und CLI bleiben erhalten. Streamlit 0.3 bleibt als Referenz verfügbar. Entwicklung auf dem Branch `feature/modern-ui`, noch nicht nach `main` gemergt. Abgehakt ist, was automatisiert geprüft wurde.
 
-- [ ] Oberflächenkonzept: Dunkelblau, Türkis, Weiß, klare Navigation, großzügige Abstände, Light/Dark Mode; responsive Gestaltung.
-- [ ] FastAPI-Schnittstelle mit lokalem Betrieb, Eingabegrenzen, isoliertem Sitzungszustand und serverseitiger Exportfreigabe.
-- [ ] React, TypeScript und Tailwind CSS: Import, Analyse, Feldregeln, Vorschau, Prüfung, Export.
-- [ ] Feldeditor: Auswahl, Sammelaktionen, Drag-and-drop, individuelle Parameter, Suche und Filter.
-- [ ] Vorher-Nachher-Vergleich mit farblich markierten Wertänderungen; sensible Vorschauen standardmäßig verdeckt.
-- [ ] Grafische Prüfberichte, Vorlagen und kontrollierter Export.
+- [x] Oberflächenkonzept: Dunkelblau, Türkis, Weiß, klare Navigation, großzügige Abstände, Light/Dark Mode; responsive Gestaltung.
+- [x] FastAPI-Schnittstelle mit lokalem Betrieb, Eingabegrenzen, isoliertem Sitzungszustand und serverseitiger Exportfreigabe.
+- [x] React, TypeScript und Tailwind CSS: Import, Analyse, Feldregeln, Vorschau, Prüfung, Export.
+- [x] Feldeditor: Auswahl, Sammelaktionen, Drag-and-drop, individuelle Parameter, Suche und Filter.
+- [x] Vorher-Nachher-Vergleich mit farblich markierten Wertänderungen; sensible Vorschauen standardmäßig verdeckt.
+- [x] Grafische Prüfberichte, Vorlagen und kontrollierter Export.
 - [ ] Native Installation auf macOS erhalten; Windows/Linux und Docker dokumentieren und testen.
 - [ ] API-Vertrag, Regressionstests, Browser-Abnahme, Installations- und Bedienungsdokumentation vor Merge.
 
