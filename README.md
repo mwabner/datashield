@@ -4,7 +4,7 @@
 
 DataShield hilft, tabellarische Daten vor einer Weitergabe zu prüfen, Felder auszuwählen und personenbezogene Merkmale zu reduzieren. Die Verarbeitung erfolgt lokal ohne externe KI-Aufrufe.
 
-> **Entwicklungsprototyp:** Ausschließlich künstliche Testdaten verwenden. Keine nachgewiesene Anonymität, keine DSGVO-Zertifizierung und keine produktive Freigabe.
+> **Verwendung ausdrücklich auf eigene Gefahr.** DataShield ist ein Entwicklungsprototyp und dient zur Veranschaulichung. Keine nachgewiesene Anonymität, keine DSGVO-Zertifizierung und keine produktive Freigabe.
 
 ## Schnellstart auf macOS
 

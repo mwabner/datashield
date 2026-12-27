@@ -24,7 +24,7 @@ CLASSES={"sensitive":"Sensibel","identifier":"Identifikator","quasi":"Indirekter
 REVERSE={v:k for k,v in LABELS.items()}
 st.title("DataShield")
 st.caption("Datenschutz-Arbeitsbereich · Lokale Verarbeitung · Version 0.3")
-st.warning("Nur künstliche Testdaten verwenden. Keine DSGVO-Zertifizierung oder Garantie vollständiger Erkennung.")
+st.warning("Verwendung ausdrücklich auf eigene Gefahr. Keine DSGVO-Zertifizierung oder Garantie vollständiger Erkennung.")
 with st.sidebar:
     st.header("Projekt")
     mode=st.radio("Profil",["analytics","ki"],format_func=lambda x:"Datenanalyse" if x=="analytics" else "KI-Datenschutz")

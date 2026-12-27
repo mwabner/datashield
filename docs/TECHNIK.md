@@ -23,7 +23,7 @@ Optionen: --policy (Version-1-Regeln), --mode analytics oder ki, --domain, --k, 
 
 ## Datenschutz
 
-Nur künstliche Testdaten. Erkennung anhand von Spaltennamen und regulären Ausdrücken ist unvollständig. Gruppenprüfung ist keine Garantie für Anonymität. Keine externe KI-Anbindung. Anwendung lokal betreiben, nicht öffentlich bereitstellen. Keine Rohdaten, Vorlagen mit vertraulichen Namen oder Berichte in Git speichern.
+Verwendung ausdrücklich auf eigene Gefahr. Erkennung anhand von Spaltennamen und regulären Ausdrücken ist unvollständig. Gruppenprüfung ist keine Garantie für Anonymität. Keine externe KI-Anbindung. Anwendung lokal betreiben, nicht öffentlich bereitstellen. Keine Rohdaten, Vorlagen mit vertraulichen Namen oder Berichte in Git speichern.
 
 DATASHIELD_KEY_HEX kann einen zufälligen Schlüssel mit mindestens 32 Byte als Hexadezimalwert bereitstellen. Ohne Schlüssel sind Pseudonyme auf Sitzung bzw. CLI-Lauf beschränkt. Schlüssel geheim halten; gleiche Domäne, Spalte, Werte und Schlüssel erzeugen gleiche Pseudonyme. Vorschau ist keine Sicherheitsgrenze.
 

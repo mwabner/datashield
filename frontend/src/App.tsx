@@ -157,7 +157,7 @@ export function App() {
           })}
         </div></Scroll>
         <div className="mt-auto flex flex-wrap gap-1 px-3 max-[700px]:mt-0">
-          <p className="text-[13px] max-[700px]:hidden" style={{ color: 'var(--navmute)' }}>Verarbeitung nur auf diesem Rechner. Nur künstliche Testdaten.</p>
+          <p className="text-[13px] max-[700px]:hidden" style={{ color: 'var(--navmute)' }}>Verarbeitung nur auf diesem Rechner. Verwendung ausdrücklich auf eigene Gefahr.</p>
           <button className="step" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
             <span className="swap"><Moon size={18} strokeWidth={1.75} className={theme === 'dark' ? 'off' : ''} /><Sun size={18} strokeWidth={1.75} className={theme === 'dark' ? '' : 'off'} /></span>
             {theme === 'dark' ? 'Helle Darstellung' : 'Dunkle Darstellung'}
