@@ -4,3 +4,7 @@ pyarrow==18.1.0
 openpyxl==3.1.5
 Faker==33.1.0
 pytest==8.3.4
+fastapi==0.168.5
+uvicorn==0.58.0
+python-multipart==0.0.37
+httpx==0.29.0
